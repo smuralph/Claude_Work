@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;500;600;700;800&amp;family=Inter:wght@400;500;600&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+  <script src="https://public.tableau.com/javascripts/api/tableau.embed.1.latest.min.js" type="module"></script>
+  <style>
+    @keyframes glow { 0%,100% { opacity: .55; } 50% { opacity: 1; } }
+    body { margin: 0; background: oklch(0.16 0.02 260); }
+    ::selection { background: oklch(0.7 0.14 195); color: oklch(0.14 0.02 260); }
+  </style>
+</helmet>
+
+<div style="min-height:100vh; background: oklch(0.16 0.02 260); color: oklch(0.93 0.01 260); font-family: 'Inter', sans-serif; position: relative; overflow-x: hidden;">
+
+  <div style="position:absolute; top:-200px; left:-100px; width:600px; height:600px; background: radial-gradient(circle, oklch(0.55 0.15 195 / 0.18), transparent 70%); pointer-events:none;"></div>
+  <div style="position:absolute; top:400px; right:-150px; width:500px; height:500px; background: radial-gradient(circle, oklch(0.55 0.18 320 / 0.14), transparent 70%); pointer-events:none;"></div>
+
+  <header style="position:sticky; top:0; z-index:20; display:flex; align-items:center; justify-content:space-between; padding:20px 40px; background: oklch(0.16 0.02 260 / 0.85); backdrop-filter: blur(10px); border-bottom: 1px solid oklch(1 0 0 / 0.08);">
+    <div style="font-family:'Sora',sans-serif; font-weight:700; font-size:19px; letter-spacing:-0.02em;">Rafael Guevara Jr</div>
+    <nav style="display:flex; gap:28px; font-family:'JetBrains Mono',monospace; font-size:13px;">
+      <a href="#work" style="color: oklch(0.85 0.01 260); text-decoration:none;" style-hover="color: oklch(0.7 0.14 195);">work</a>
+      <a href="#about" style="color: oklch(0.85 0.01 260); text-decoration:none;" style-hover="color: oklch(0.7 0.14 195);">about</a>
+      <a href="#blog" style="color: oklch(0.85 0.01 260); text-decoration:none;" style-hover="color: oklch(0.7 0.14 195);">blog</a>
+      <a href="#contact" style="color: oklch(0.85 0.01 260); text-decoration:none;" style-hover="color: oklch(0.7 0.14 195);">contact</a>
+    </nav>
+  </header>
+
+  <section style="position:relative; padding: 90px 40px 70px; max-width:1200px; margin:0 auto;">
+    <div style="font-family:'JetBrains Mono',monospace; font-size:13px; color: oklch(0.7 0.14 195); letter-spacing:0.08em; margin-bottom:18px; animation: glow 3s ease-in-out infinite;">DATA VISUALIZATION PORTFOLIO</div>
+    <h1 style="font-family: DM Sans; font-size: 40px; font-weight: 800; line-height: 1.05; letter-spacing: -0.03em; margin: 0 0 20px; max-width: 820px">Rafael Guevara, Jr</h1>
+    <p style="font-size:18px; line-height:1.6; color: oklch(0.78 0.01 260); max-width:620px; margin:0 0 8px;">A collection of dashboards and visual explorations built in Tableau — with the story, the process, and what I learned behind each one.</p>
+    <a href="{{ profileUrl }}" target="_blank" rel="noopener" style="display:inline-flex; align-items:center; gap:8px; margin-top:28px; padding:12px 20px; background: oklch(0.7 0.14 195); color: oklch(0.14 0.02 260); font-family:'JetBrains Mono',monospace; font-size:13px; font-weight:500; text-decoration:none; border-radius:6px;" style-hover="background: oklch(0.78 0.14 195);">View Tableau Public profile →</a>
+  </section>
+
+  <section id="work" style="max-width:1200px; margin:0 auto; padding: 20px 40px 100px;">
+    <h2 style="font-family:'Sora',sans-serif; font-size:26px; font-weight:700; margin:0 0 28px; display:flex; align-items:center; gap:12px;">
+      Work
+      <span style="height:1px; flex:1; background: oklch(1 0 0 / 0.12);"></span>
+    </h2>
+
+    <div style="display:grid; grid-template-columns: repeat(3, 1fr); gap:20px;">
+      <sc-for list="{{ vizzes }}" as="v" hint-placeholder-count="6">
+        <div style="grid-column: {{ v.gridColumn }}; background: oklch(0.19 0.02 260); border:1px solid oklch(1 0 0 / 0.08); border-radius:14px; overflow:hidden; display:flex; flex-direction:column; transition: border-color .2s;" style-hover="border-color: oklch(1 0 0 / 0.2);">
+          <button onClick="{{ v.toggle }}" style="all:unset; cursor:pointer; display:flex; flex-direction:column; height: {{ v.thumbHeight }};">
+            <div style="flex:1; background: repeating-linear-gradient(135deg, oklch(0.24 0.03 260) 0px, oklch(0.24 0.03 260) 14px, oklch(0.21 0.02 260) 14px, oklch(0.21 0.02 260) 28px); display:flex; align-items:center; justify-content:center; position:relative;">
+              <span style="font-family:'JetBrains Mono',monospace; font-size:12px; color: oklch(0.6 0.01 260); background: oklch(0.16 0.02 260 / 0.7); padding:6px 12px; border-radius:20px;">viz preview — {{ v.thumbLabel }}</span>
+              <div style="position:absolute; top:14px; right:14px; width:8px; height:8px; border-radius:50%; background: oklch(0.7 0.14 195);"></div>
+            </div>
+            <div style="padding:18px 20px 16px; text-align:left;">
+              <div style="font-family:'JetBrains Mono',monospace; font-size:11px; color: oklch(0.7 0.14 195); letter-spacing:0.06em; margin-bottom:6px;">{{ v.tag }}</div>
+              <div style="font-family:'Sora',sans-serif; font-size:18px; font-weight:600; margin-bottom:6px;">{{ v.title }}</div>
+              <div style="font-size:14px; line-height:1.5; color: oklch(0.7 0.01 260);">{{ v.blurb }}</div>
+            </div>
+          </button>
+
+          <sc-if value="{{ v.expanded }}" hint-placeholder-val="{{ false }}">
+            <div style="padding:0 20px 22px; border-top:1px solid oklch(1 0 0 / 0.08); margin-top:2px;">
+              <sc-if value="{{ isMobile }}" hint-placeholder-val="{{ false }}">
+                <div style="padding:16px 0 4px; font-family:'JetBrains Mono',monospace; font-size:12px; color: oklch(0.6 0.01 260);">
+                  Interactive embed available on desktop.
+                  <a href="{{ v.publicUrl }}" target="_blank" rel="noopener" style="color: oklch(0.7 0.14 195); display:block; margin-top:6px;">Open live on Tableau Public →</a>
+                </div>
+              </sc-if>
+              <sc-if value="{{ isDesktop }}" hint-placeholder-val="{{ false }}">
+                <div style="margin:16px 0; border-radius:8px; overflow:hidden; border:1px solid oklch(1 0 0 / 0.1);">
+                  <tableau-viz src="{{ v.embedSrc }}" toolbar="hidden" hide-tabs="" width="100%" height="420"></tableau-viz>
+                </div>
+              </sc-if>
+              <div style="font-family:'JetBrains Mono',monospace; font-size:12px; color: oklch(0.7 0.14 195); letter-spacing:0.05em; margin:14px 0 6px;">WHAT I LEARNED</div>
+              <p style="font-size:14px; line-height:1.6; color: oklch(0.78 0.01 260); margin:0 0 14px;">{{ v.learning }}</p>
+              <div style="display:flex; gap:14px; flex-wrap:wrap;">
+                <a href="{{ v.publicUrl }}" target="_blank" rel="noopener" style="font-family:'JetBrains Mono',monospace; font-size:12px; color: oklch(0.85 0.01 260); text-decoration:none; border:1px solid oklch(1 0 0 / 0.15); padding:8px 14px; border-radius:6px;" style-hover="border-color: oklch(0.7 0.14 195); color: oklch(0.7 0.14 195);">View on Tableau Public</a>
+                <sc-if value="{{ v.blogUrl }}" hint-placeholder-val="{{ false }}">
+                  <a href="{{ v.blogUrl }}" target="_blank" rel="noopener" style="font-family:'JetBrains Mono',monospace; font-size:12px; color: oklch(0.85 0.01 260); text-decoration:none; border:1px solid oklch(1 0 0 / 0.15); padding:8px 14px; border-radius:6px;" style-hover="border-color: oklch(0.78 0.18 320); color: oklch(0.78 0.18 320);">Read the blog post</a>
+                </sc-if>
+              </div>
+            </div>
+          </sc-if>
+        </div>
+      </sc-for>
+    </div>
+  </section>
+
+  <section id="about" style="max-width:1200px; margin:0 auto; padding: 20px 40px 100px; display:grid; grid-template-columns: 220px 1fr; gap:48px; align-items:start;">
+    <h2 style="font-family:'Sora',sans-serif; font-size:26px; font-weight:700; margin:0;">About</h2>
+    <div>
+      <div style="width:120px; height:120px; border-radius:50%; background: repeating-linear-gradient(135deg, oklch(0.28 0.04 260) 0px, oklch(0.28 0.04 260) 10px, oklch(0.22 0.02 260) 10px, oklch(0.22 0.02 260) 20px); display:flex; align-items:center; justify-content:center; margin-bottom:22px;">
+        <span style="font-family:'JetBrains Mono',monospace; font-size:10px; color: oklch(0.6 0.01 260); text-align:center;">headshot</span>
+      </div>
+      <p style="font-size:16px; line-height:1.7; color: oklch(0.8 0.01 260); max-width:640px; margin:0 0 16px;">I'm Rafael Guevara Jr, a data analyst who builds dashboards in Tableau to turn messy datasets into clear, explorable stories. This site collects the visualizations I've published to Tableau Public, along with notes on the questions each one answers and what I picked up building it.</p>
+      <a href="{{ profileUrl }}" target="_blank" rel="noopener" style="font-family:'JetBrains Mono',monospace; font-size:13px; color: oklch(0.7 0.14 195); text-decoration:none;">See all vizzes in my Tableau Public profile→</a>
+    </div>
+  </section>
+
+  <section id="blog" style="max-width:1200px; margin:0 auto; padding: 20px 40px 100px;">
+    <h2 style="font-family:'Sora',sans-serif; font-size:26px; font-weight:700; margin:0 0 28px; display:flex; align-items:center; gap:12px;">
+      Blog
+      <span style="height:1px; flex:1; background: oklch(1 0 0 / 0.12);"></span>
+    </h2>
+    <div style="display:flex; flex-direction:column;">
+      <sc-for list="{{ blogPosts }}" as="p" hint-placeholder-count="3">
+        <a href="{{ p.url }}" target="_blank" rel="noopener" style="display:flex; justify-content:space-between; align-items:center; gap:20px; padding:20px 0; border-bottom:1px solid oklch(1 0 0 / 0.08); text-decoration:none; color:inherit;" style-hover="color: oklch(0.7 0.14 195);">
+          <div>
+            <div style="font-family:'Sora',sans-serif; font-size:17px; font-weight:600; margin-bottom:4px;">{{ p.title }}</div>
+            <div style="font-family:'JetBrains Mono',monospace; font-size:12px; color: oklch(0.6 0.01 260);">{{ p.date }}</div>
+          </div>
+          <span style="font-family:'JetBrains Mono',monospace; font-size:13px; color: oklch(0.6 0.01 260); white-space:nowrap;">read →</span>
+        </a>
+      </sc-for>
+    </div>
+  </section>
+
+  <section id="contact" style="max-width:1200px; margin:0 auto; padding: 20px 40px 90px;">
+    <div style="background: oklch(0.19 0.02 260); border:1px solid oklch(1 0 0 / 0.08); border-radius:16px; padding:48px; display:flex; align-items:center; justify-content:space-between; gap:24px; flex-wrap:wrap;">
+      <div>
+        <h2 style="font-family:'Sora',sans-serif; font-size:24px; font-weight:700; margin:0 0 8px;">Let's talk data</h2>
+        <p style="font-size:15px; color: oklch(0.75 0.01 260); margin:0;">Questions about a viz, or want to collaborate? Reach out.</p>
+      </div>
+      <a href="mailto:{{ contactEmail }}" style="padding:14px 24px; background: oklch(0.7 0.14 195); color: oklch(0.14 0.02 260); font-family:'JetBrains Mono',monospace; font-size:13px; font-weight:500; text-decoration:none; border-radius:8px; white-space:nowrap;" style-hover="background: oklch(0.78 0.14 195);">{{ contactEmail }}</a>
+    </div>
+  </section>
+
+  <footer style="text-align:center; padding:28px; font-family:'JetBrains Mono',monospace; font-size:12px; color: oklch(0.5 0.01 260); border-top:1px solid oklch(1 0 0 / 0.08);">Built with Tableau Public + Tableau Embedding API v3</footer>
+</div>
+
+</x-dc>
+<script type="text/x-dc" data-dc-script>
+class Component extends DCLogic {
+  state = {
+    expandedId: null,
+    isMobile: (typeof window !== 'undefined' && window.innerWidth < 900),
+  };
+
+  vizData = [
+    { id: 'v1', title: 'Global Retail Sales Trends', tag: 'SALES · RETAIL', blurb: 'Regional sales performance across 5 years of retail transactions.', learning: 'Learned how to combine LOD expressions with parameter actions to let viewers drill from region into store-level detail without extra sheets.', workbook: 'YourWorkbookName', sheet: 'Dashboard1', blogUrl: 'https://example.com/blog/retail-sales-trends', tall: true },
+    { id: 'v2', title: 'COVID-19 Case Tracker', tag: 'PUBLIC HEALTH', blurb: 'Daily case and vaccination trends by state.', learning: 'First project using dual-axis maps with a synced timeline slider — taught me a lot about performance with large date-based extracts.', workbook: 'YourWorkbookName2', sheet: 'Dashboard1', blogUrl: '' },
+    { id: 'v3', title: 'NBA Player Performance', tag: 'SPORTS', blurb: 'Shot charts and efficiency metrics across a season.', learning: 'Built custom shot-chart backgrounds and learned to use calculated fields for true shooting percentage.', workbook: 'YourWorkbookName3', sheet: 'Dashboard1', blogUrl: 'https://example.com/blog/nba-shot-charts' },
+    { id: 'v4', title: 'Household Income Explorer', tag: 'CENSUS · ECONOMY', blurb: 'Median income distribution across US counties.', learning: 'Practiced choropleth mapping and binning strategies for skewed income data.', workbook: 'YourWorkbookName4', sheet: 'Dashboard1', blogUrl: '' },
+    { id: 'v5', title: 'Airline On-Time Performance', tag: 'TRANSPORTATION', blurb: 'Delay patterns across carriers and airports.', learning: 'Used table calcs to normalize delay rates and built a Sankey-style flow view for cancellations.', workbook: 'YourWorkbookName5', sheet: 'Dashboard1', blogUrl: 'https://example.com/blog/airline-delays' },
+    { id: 'v6', title: 'Climate Change Indicators', tag: 'CLIMATE', blurb: 'Temperature anomalies and CO2 trends over a century.', learning: 'Explored animated time-series with page shelf, plus annotation layers for key climate events.', workbook: 'YourWorkbookName6', sheet: 'Dashboard1', blogUrl: '' },
+    { id: 'v7', title: 'Movie Box Office Analysis', tag: 'ENTERTAINMENT', blurb: 'Budget vs. box office return across genres.', learning: 'Learned scatter plot trend lines and how to handle outliers (blockbusters) without distorting the axis for everything else.', workbook: 'YourWorkbookName7', sheet: 'Dashboard1', blogUrl: '' },
+    { id: 'v8', title: 'Coffee Shop Customer Segments', tag: 'RETAIL · RFM', blurb: 'RFM segmentation of loyalty program customers.', learning: 'First real RFM model in Tableau; built segment quadrants with calculated bins and set actions.', workbook: 'YourWorkbookName8', sheet: 'Dashboard1', blogUrl: 'https://example.com/blog/rfm-segmentation' },
+    { id: 'v9', title: 'World Happiness Report', tag: 'SOCIAL · SURVEY', blurb: 'Happiness score drivers across 150+ countries.', learning: 'Practiced small multiples and correlation matrices to compare GDP, health, and social support factors.', workbook: 'YourWorkbookName9', sheet: 'Dashboard1', blogUrl: '' },
+    { id: 'v10', title: 'Video Game Sales Dashboard', tag: 'GAMING', blurb: 'Platform and genre sales trends since 1980.', learning: 'Built a KPI dashboard with dynamic titles and top-N filters driven by parameters.', workbook: 'YourWorkbookName10', sheet: 'Dashboard1', blogUrl: 'https://example.com/blog/video-game-sales' },
+  ];
+
+  blogPostsData = [
+    { title: 'Designing dashboards people actually use', date: 'Jun 2026', url: 'https://example.com/blog/designing-dashboards' },
+    { title: 'LOD expressions, explained with real examples', date: 'Mar 2026', url: 'https://example.com/blog/lod-expressions' },
+    { title: 'What I learned building 10 public vizzes', date: 'Jan 2026', url: 'https://example.com/blog/ten-vizzes' },
+  ];
+
+  componentDidMount() {
+    this.mq = window.matchMedia('(max-width: 899px)');
+    this.onMq = (e) => this.setState({ isMobile: e.matches });
+    this.mq.addEventListener ? this.mq.addEventListener('change', this.onMq) : this.mq.addListener(this.onMq);
+  }
+
+  componentWillUnmount() {
+    if (!this.mq) return;
+    this.mq.removeEventListener ? this.mq.removeEventListener('change', this.onMq) : this.mq.removeListener(this.onMq);
+  }
+
+  toggle(id) {
+    this.setState(s => ({ expandedId: s.expandedId === id ? null : id }));
+  }
+
+  renderVals() {
+    const profileUrl = 'https://public.tableau.com/app/profile/rafael.guevara.jr/vizzes';
+    const vizzes = this.vizData.map((v, i) => {
+      const expanded = this.state.expandedId === v.id;
+      return {
+        ...v,
+        gridColumn: v.tall ? 'span 2' : 'span 1',
+        thumbHeight: v.tall ? '260px' : '180px',
+        thumbLabel: v.workbook,
+        publicUrl: `https://public.tableau.com/views/${v.workbook}/${v.sheet}`,
+        embedSrc: `https://public.tableau.com/views/${v.workbook}/${v.sheet}`,
+        expanded,
+        toggle: () => this.toggle(v.id),
+      };
+    });
+
+    return {
+      profileUrl,
+      vizzes,
+      blogPosts: this.blogPostsData,
+      contactEmail: 'rafael.guevara.jr@example.com',
+      isMobile: this.state.isMobile,
+      isDesktop: !this.state.isMobile,
+    };
+  }
+}
+
+</script>
+</body>
+</html>
